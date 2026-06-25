@@ -41,37 +41,9 @@ public class AddEmployeeSteps extends CommonMethods {
         System.out.println("employee added succesfully");
     }
 
-
-    @When("user enters employee value for firstname , middlename and lastname and save the employees.")
-    public void user_enters_employee_value_for_firstname_middlename_and_lastname_and_save_the_employees
-            (io.cucumber.datatable.DataTable dataTable) throws InterruptedException {
-        List<Map<String, String>> employeeData = dataTable.asMaps();
-
-        //we are using for each loop to get the data from the list of maps and we are sending the data to the web elements and saving the
-        // employee and then again clicking on add employee option to add another employee
-        for (Map<String, String> employee : employeeData) {
-            WebElement firstNameloc = driver.findElement(By.xpath("//*[@name='firstName']"));
-            WebElement middleNameloc = driver.findElement(By.xpath("//*[@name='middleName']"));
-            WebElement lastNameloc = driver.findElement(By.xpath("//*[@name='lastName']"));
-
-            sendText(employee.get("firstname"), firstNameloc);
-            sendText(employee.get("middlename"), middleNameloc);
-            sendText(employee.get("lastname"), lastNameloc);
-
-            WebElement saveButton = driver.findElement(By.xpath("//*[@class='oxd-button oxd-button--medium oxd-button--secondary orangehrm-left-space']"));
-            click(saveButton);
-
-            Thread.sleep(2000);
-            WebElement addEmpOption = driver.findElement(By.xpath("(//*[text()='Add Employee'])[1]"));
-            click(addEmpOption);
-            Thread.sleep(2000);
-        }
-    }
-
-
     @Then("user is able to login successfully")
     public void user_is_able_to_login_successfully() {
-        System.out.println("Employee Add Successfuly");
+        System.out.println("Employee Add Successfully");
     }
 
     @When("user clicks on PIM option")
